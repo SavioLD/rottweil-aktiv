@@ -45,6 +45,15 @@
 <!-- ===================== HERO ===================== -->
 <section class="hero">
   <div class="shell hero__grid">
+    <!-- Aktions-Stempel „Rottweil schenkt dir Zeit" – verschwindet automatisch nach data-show-bis -->
+    <a class="rsdz-stamp" href="parkzeit.html" data-show-bis="2026-12-31" aria-label="Rottweil schenkt dir Zeit – 1 Stunde Parkzeit geschenkt. Mehr erfahren">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="rsdz-ring" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#111d5e" stroke="#f5b800" stroke-width="4"/>
+        <g class="rsdz-stamp__ring"><text><textPath href="#rsdz-ring" textLength="490" lengthAdjust="spacing">ROTTWEIL SCHENKT DIR ZEIT ★ 1 STUNDE PARKEN GESCHENKT ★</textPath></text></g>
+        <image href="assets/img/rottweil-schenkt-dir-zeit.svg" x="30" y="30" width="140" height="140"/>
+      </svg>
+    </a>
     <div class="hero__card">
       <h1 class="hero__title">Rottweil<br>Aktiv</h1>
       <p class="hero__lead">Willkommen in Rottweil! Entdecke die älteste Stadt Baden-Württembergs – lebendig, historisch und immer einen Besuch wert.</p>
@@ -71,6 +80,21 @@
 
     <div class="cards" data-news="teaser">
       <!-- Nur bevorstehende Events. data-bis = letzter Tag (JJJJ-MM-TT); danach blendet js/script.js die Kachel automatisch aus. -->
+      <!-- Aktion „Rottweil schenkt dir Zeit": data-sort="0" = immer zuerst; Gutschein-Ausgabe bis 31.12.2026 -->
+      <article class="ncard" data-bis="2026-12-31" data-sort="0">
+        <div class="ncard__media ncard__media--rsdz"><a href="parkzeit.html"><img src="assets/img/rottweil-schenkt-dir-zeit.svg" alt="Rottweil schenkt dir Zeit: Ein Rottweiler überreicht eine Sanduhr" loading="lazy" onerror="this.closest('.ncard__media').style.display='none'"></a></div>
+        <div class="ncard__body">
+          <p class="ncard__meta">Ab 2. Dezember 2026 &nbsp;•&nbsp; <b>Alle</b></p>
+          <h3 class="ncard__title">Rottweil schenkt dir Zeit: 1 Stunde Parken geschenkt</h3>
+          <p class="ncard__excerpt">Ab <strong>10 € Einkauf oder Verzehr</strong> bei teilnehmenden Betrieben der Innenstadt bekommst du einen Parkgutschein mit QR-Code – 1 € weniger Parkgebühr, in der Regel eine ganze Stunde.</p>
+          <ul class="ncard__facts">
+            <li>Gutscheine bis <b>31. Dezember 2026</b> – nur solange der Vorrat reicht</li>
+            <li>Einlösbar bis <b>31. März 2027</b> in 4 Parkhäusern/-plätzen</li>
+          </ul>
+          <a class="btn btn--gold ncard__btn" href="parkzeit.html">So geht's &amp; teilnehmende Betriebe</a>
+          <span class="ncard__rule"></span>
+        </div>
+      </article>
       <article class="ncard" data-bis="2026-12-13">
         <div class="ncard__media"><img src="assets/img/weihnachtsmarkt-2026-flyer.jpg" alt="Flyer Rottweiler Weihnachtsmarkt, 3. bis 13. Dezember 2026" style="object-position:top" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
         <div class="ncard__body">

@@ -529,6 +529,25 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
   .vos-prog-item{grid-template-columns:1fr;gap:4px;padding:14px 16px}
 }
 
+/* ---------- Aktion „Rottweil schenkt dir Zeit" (Dez. 2026 – März 2027) ---------- */
+/* Stempel oben links im Hero der Startseite (verschwindet per data-show-bis automatisch) */
+.rsdz-stamp{position:absolute;top:-40px;left:-44px;width:164px;z-index:5;display:block;
+  transform:rotate(-10deg);transition:transform .25s ease;filter:drop-shadow(0 12px 18px rgba(12,21,70,.35))}
+.rsdz-stamp:hover,.rsdz-stamp:focus-visible{transform:rotate(-4deg) scale(1.07)}
+.rsdz-stamp svg{display:block;width:100%;height:auto;overflow:visible}
+.rsdz-stamp__ring{transform-origin:100px 100px;animation:rsdz-spin 24s linear infinite}
+.rsdz-stamp__ring text{font-family:var(--font);font-weight:800;font-size:13.4px;letter-spacing:.06em;fill:#fff}
+@keyframes rsdz-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rsdz-stamp__ring{animation:none}}
+@media (max-width:960px){.rsdz-stamp{width:116px;top:-18px;left:12px}}
+
+/* Kachel: Illustration statt Foto */
+.ncard__media--rsdz{background:radial-gradient(circle at 50% 45%,#fff7d6 0,#ffe48a 55%,#f5b800 100%);height:190px;padding:12px}
+.ncard__media--rsdz img{object-fit:contain}
+.ncard__facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.ncard__facts li{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;line-height:1.35}
+.ncard__facts b{color:var(--gold)}
+
 </style>
 </head>
 <body class="page-jobs">
@@ -677,7 +696,7 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
 </footer>
 
 <script>
-/* Rottweil aktiv – Navigation, Jahr, Jobbörse-Filter */
+/* Rottweil aktiv – Navigation, Jahr, News-Kacheln, Aktions-Stempel */
 (function () {
   // Mobile-Navigation
   const toggle = document.querySelector('.nav-toggle');
@@ -702,11 +721,18 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
   // ab heute = bevorstehend (nächstes zuerst), sonst Rückblick (neuestes zuerst)
   const d = new Date();
   const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const byDate = function (a, b) { return a.dataset.bis < b.dataset.bis ? -1 : a.dataset.bis > b.dataset.bis ? 1 : 0; };
+  // Sortierschlüssel für Bevorstehendes: optional data-sort (z. B. "0" = immer zuerst), sonst data-bis
+  const key = function (c) { return c.dataset.sort || c.dataset.bis; };
+  const byDate = function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; };
+
+  // Elemente mit data-show-bis="JJJJ-MM-TT" nach diesem Tag entfernen (z. B. Aktions-Stempel)
+  document.querySelectorAll("[data-show-bis]").forEach(function (el) {
+    if (el.dataset.showBis < today) el.remove();
+  });
   function split(cards) {
     return {
       up: cards.filter(function (c) { return c.dataset.bis >= today; }).sort(byDate),
-      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return byDate(b, a); })
+      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return a.dataset.bis > b.dataset.bis ? -1 : a.dataset.bis < b.dataset.bis ? 1 : 0; })
     };
   }
 

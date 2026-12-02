@@ -1,4 +1,4 @@
-/* Rottweil aktiv – Navigation, Jahr, Jobbörse-Filter */
+/* Rottweil aktiv – Navigation, Jahr, News-Kacheln, Aktions-Stempel */
 (function () {
   // Mobile-Navigation
   const toggle = document.querySelector('.nav-toggle');
@@ -23,11 +23,18 @@
   // ab heute = bevorstehend (nächstes zuerst), sonst Rückblick (neuestes zuerst)
   const d = new Date();
   const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const byDate = function (a, b) { return a.dataset.bis < b.dataset.bis ? -1 : a.dataset.bis > b.dataset.bis ? 1 : 0; };
+  // Sortierschlüssel für Bevorstehendes: optional data-sort (z. B. "0" = immer zuerst), sonst data-bis
+  const key = function (c) { return c.dataset.sort || c.dataset.bis; };
+  const byDate = function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; };
+
+  // Elemente mit data-show-bis="JJJJ-MM-TT" nach diesem Tag entfernen (z. B. Aktions-Stempel)
+  document.querySelectorAll("[data-show-bis]").forEach(function (el) {
+    if (el.dataset.showBis < today) el.remove();
+  });
   function split(cards) {
     return {
       up: cards.filter(function (c) { return c.dataset.bis >= today; }).sort(byDate),
-      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return byDate(b, a); })
+      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return a.dataset.bis > b.dataset.bis ? -1 : a.dataset.bis < b.dataset.bis ? 1 : 0; })
     };
   }
 

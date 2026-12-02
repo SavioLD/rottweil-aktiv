@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rottweil schenkt dir Zeit – 1 Stunde Parkzeit geschenkt</title>
-<meta name="description" content="Rottweil schenkt dir Zeit: Beim Einkaufen bei teilnehmenden Betrieben gibt es 1 Stunde Parkzeit geschenkt. So funktioniert's – plus Antworten auf häufige Fragen." />
+<meta name="description" content="Rottweil schenkt dir Zeit: Ab 10 € Einkauf oder Verzehr bei teilnehmenden Betrieben der Rottweiler Innenstadt gibt es einen Parkgutschein – 1 Stunde Parkzeit geschenkt. Ausgabe bis 31.12.2026, einlösbar bis 31.03.2027." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://rottweil-aktiv.de/parkzeit.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Rottweil aktiv" />
 <meta property="og:title" content="Rottweil schenkt dir Zeit – 1 Stunde Parkzeit geschenkt" />
-<meta property="og:description" content="Beim Einkaufen bei teilnehmenden Betrieben gibt es 1 Stunde Parkzeit geschenkt. So funktioniert's – plus FAQ." />
+<meta property="og:description" content="Ab 10 € Einkauf oder Verzehr bei teilnehmenden Betrieben gibt es einen Parkgutschein: 1 Stunde Parkzeit geschenkt. Alle Infos und teilnehmenden Betriebe." />
 <meta property="og:url" content="https://rottweil-aktiv.de/parkzeit.html" />
 <meta property="og:image" content="https://rottweil-aktiv.de/imgi_9_Ralf_Graner_Photodesign_08.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -529,14 +529,79 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
   .vos-prog-item{grid-template-columns:1fr;gap:4px;padding:14px 16px}
 }
 
+/* ---------- Aktion „Rottweil schenkt dir Zeit" (Dez. 2026 – März 2027) ---------- */
+/* Stempel oben links im Hero der Startseite (verschwindet per data-show-bis automatisch) */
+.rsdz-stamp{position:absolute;top:-40px;left:-44px;width:164px;z-index:5;display:block;
+  transform:rotate(-10deg);transition:transform .25s ease;filter:drop-shadow(0 12px 18px rgba(12,21,70,.35))}
+.rsdz-stamp:hover,.rsdz-stamp:focus-visible{transform:rotate(-4deg) scale(1.07)}
+.rsdz-stamp svg{display:block;width:100%;height:auto;overflow:visible}
+.rsdz-stamp__ring{transform-origin:100px 100px;animation:rsdz-spin 24s linear infinite}
+.rsdz-stamp__ring text{font-family:var(--font);font-weight:800;font-size:13.4px;letter-spacing:.06em;fill:#fff}
+@keyframes rsdz-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rsdz-stamp__ring{animation:none}}
+@media (max-width:960px){.rsdz-stamp{width:116px;top:-18px;left:12px}}
+
+/* Kachel: Illustration statt Foto */
+.ncard__media--rsdz{background:radial-gradient(circle at 50% 45%,#fff7d6 0,#ffe48a 55%,#f5b800 100%);height:190px;padding:12px}
+.ncard__media--rsdz img{object-fit:contain}
+.ncard__facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.ncard__facts li{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;line-height:1.35}
+.ncard__facts b{color:var(--gold)}
+
 </style>
 <style>
 /* Parkzeit-Kampagne (nur diese Seite) */
+.pz-hero{background:var(--blue);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.pz-hero .dots{position:absolute;opacity:.5}
+.pz-hero .dots--a{top:26px;left:6%}
+.pz-hero .dots--b{bottom:26px;right:6%}
+.pz-hero__grid{display:grid;grid-template-columns:330px 1fr;gap:48px;align-items:center}
+.pz-hero__logo{width:100%;max-width:330px;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.pz-hero__kicker{color:var(--gold);font-weight:600;font-size:.9rem;letter-spacing:.04em;margin-bottom:8px}
+.pz-hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);text-transform:uppercase;margin-bottom:16px}
+.pz-hero h1 span{color:var(--gold);display:block}
+.pz-hero__lead{font-size:1.15rem;max-width:44ch;opacity:.95;margin-bottom:22px}
+.pz-facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.pz-fact{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 16px;font-size:.92rem;line-height:1.3}
+.pz-fact b{color:var(--gold)}
+.pz-fact--hot{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
+.pz-fact--hot b{color:var(--navy)}
+.pz-hero__btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn--ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn--ghost:hover{background:#fff;color:var(--navy);transform:translateY(-2px)}
+
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
 .step{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:28px 22px;box-shadow:var(--shadow-sm);text-align:center}
 .step__num{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1.4rem;margin:0 auto 16px}
 .step h3{font-size:1.15rem;margin-bottom:8px}
 .step p{margin:0;color:var(--ink)}
+
+.pz-info{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pz-box{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow-sm);text-align:center}
+.pz-box h3{font-size:1.3rem;text-transform:uppercase;margin-bottom:14px}
+.pz-box p{margin-bottom:.8em}
+.pz-big{font-size:2.6rem;font-weight:800;color:var(--blue);line-height:1;margin:6px 0 4px}
+.pz-big small{font-size:1rem;font-weight:600;color:var(--muted)}
+.pz-places{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px;text-align:left}
+.pz-places li{display:flex;align-items:center;gap:10px;background:var(--bg-soft);border-radius:12px;padding:10px 12px;font-weight:600;color:var(--navy);font-size:.95rem;line-height:1.25}
+.pz-p{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;font-weight:800}
+.pz-note{font-size:.9rem;color:var(--muted);margin:0}
+.pz-dates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.pz-date{background:var(--navy);color:#fff;border-radius:var(--radius-sm);padding:20px 18px;text-align:center}
+.pz-date span{display:block;font-size:.85rem;opacity:.85;margin-bottom:4px}
+.pz-date b{font-size:1.2rem;color:var(--gold)}
+.pz-date--hot{background:var(--gold);color:var(--navy)}
+.pz-date--hot b{color:var(--navy)}
+
+.pz-partners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pz-partners li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:12px 14px;
+  background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-sm);font-weight:600;color:var(--navy);line-height:1.25;font-size:.95rem}
+.pz-partners__hint{text-align:center;color:var(--muted);margin:24px auto 0;max-width:60ch}
+
+.pz-quote{max-width:760px;margin:0 auto;text-align:center}
+.pz-quote blockquote{margin:0;font-size:clamp(1.15rem,2.4vw,1.4rem);font-weight:600;color:var(--navy);line-height:1.5}
+.pz-quote figcaption{margin-top:14px;color:var(--muted)}
+
 .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px;text-align:left}
 .faq details{background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden}
 .faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -544,8 +609,22 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
 .faq summary::after{content:"+";font-size:1.4rem;color:var(--gold-deep);line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0;padding:0 22px 20px;color:var(--ink)}
-.faq .todo{color:var(--muted);font-style:italic}
-@media (max-width:680px){.steps{grid-template-columns:1fr}}
+.faq a{color:var(--blue);font-weight:600}
+#betriebe,#so-gehts{scroll-margin-top:100px}
+
+@media (max-width:960px){
+  .pz-hero__grid{grid-template-columns:1fr;gap:26px;text-align:center}
+  .pz-hero__logo{max-width:230px}
+  .pz-hero__lead{margin-left:auto;margin-right:auto}
+  .pz-facts,.pz-hero__btns{justify-content:center}
+  .pz-info{grid-template-columns:1fr}
+  .pz-partners{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .steps,.pz-dates{grid-template-columns:1fr}
+  .pz-places{grid-template-columns:1fr}
+  .pz-partners li{font-size:.88rem;min-height:56px;padding:10px}
+}
 </style>
 </head>
 <body>
@@ -564,17 +643,32 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
   </div>
 </header>
 
-<section class="page-hero">
+<!-- Hero: Was ist das, was habe ich davon, bis wann? -->
+<section class="pz-hero">
   <span class="dots dots--a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <span class="dots dots--b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-  <div class="shell">
-    <h1>Rottweil schenkt dir Zeit</h1>
-    <p>Beim Einkaufen bei teilnehmenden Betrieben gibt es <strong>1 Stunde Parkzeit geschenkt</strong>.</p>
+  <div class="shell pz-hero__grid">
+    <img class="pz-hero__logo" src="rottweil-schenkt-dir-zeit.svg" alt="Rottweil schenkt dir Zeit: Ein Rottweiler überreicht eine Sanduhr" />
+    <div>
+      <p class="pz-hero__kicker">Eine Aktion von ROTTWEIL aktiv &amp; der Wirtschaftsförderung der Stadt Rottweil</p>
+      <h1>Rottweil <span>schenkt dir Zeit</span></h1>
+      <p class="pz-hero__lead">Kauf ab <strong>10 €</strong> in einem teilnehmenden Geschäft ein oder kehr im Café bzw. Restaurant ein – dann bekommst du einen Parkgutschein: <strong>1 Stunde Parkzeit geschenkt</strong>. Mehr Zeit für Einkauf, Kaffee und Bummel durch die weihnachtliche Innenstadt.</p>
+      <div class="pz-facts">
+        <span class="pz-fact"><b>1 €</b> weniger Parkgebühr ≈ 1 Stunde</span>
+        <span class="pz-fact">Gutscheine bis <b>31.12.2026</b></span>
+        <span class="pz-fact">Einlösbar bis <b>31.03.2027</b></span>
+        <span class="pz-fact pz-fact--hot">Nur solange der Vorrat reicht</span>
+      </div>
+      <div class="pz-hero__btns">
+        <a href="#betriebe" class="btn btn--gold">Teilnehmende Betriebe</a>
+        <a href="#so-gehts" class="btn btn--ghost">So funktioniert's</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- So einfach geht's -->
-<section class="section">
+<section class="section" id="so-gehts">
   <div class="shell">
     <div class="section__head heading--center">
       <p class="kicker" style="text-align:center">Rottweil schenkt dir Zeit</p>
@@ -583,54 +677,148 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
     <div class="steps">
       <div class="step">
         <span class="step__num">1</span>
-        <h3>Einkaufen</h3>
-        <p>bei teilnehmenden Betrieben</p>
+        <h3>Einkaufen oder einkehren</h3>
+        <p>in einem teilnehmenden Betrieb – ab <strong>10 €</strong> Einkaufs- oder Verzehrwert</p>
       </div>
       <div class="step">
         <span class="step__num">2</span>
-        <h3>QR-Code erhalten</h3>
-        <p>für 1 Stunde Parkzeit</p>
+        <h3>Gutschein erhalten</h3>
+        <p>mit QR-Code – direkt an der Kasse</p>
       </div>
       <div class="step">
         <span class="step__num">3</span>
-        <h3>Am Parkautomaten scannen</h3>
-        <p>und 1 Stunde geschenkt bekommen</p>
+        <h3>Vor der Ausfahrt scannen</h3>
+        <p>am Parkautomaten einlösen – und <strong>1 Stunde geschenkt</strong> bekommen</p>
+      </div>
+    </div>
+
+    <div class="pz-dates">
+      <div class="pz-date"><span>Gutscheine gibt es</span><b>bis 31. Dezember 2026</b></div>
+      <div class="pz-date"><span>Einlösen kannst du sie</span><b>bis 31. März 2027</b></div>
+      <div class="pz-date pz-date--hot"><span>Achtung, begrenzt:</span><b>solange der Vorrat reicht</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- Vorteil + Standorte -->
+<section class="section section--soft">
+  <div class="shell">
+    <div class="section__head heading--center">
+      <p class="kicker" style="text-align:center">Gut zu wissen</p>
+      <h2 class="heading heading--center">Dein Vorteil &amp; wo es gilt</h2>
+    </div>
+    <div class="pz-info">
+      <div class="pz-box">
+        <h3>Was bringt mir der Gutschein?</h3>
+        <p class="pz-big">1 € <small>Rabatt auf die Parkgebühr</small></p>
+        <p>Das entspricht in der Regel <strong>einer Stunde Parkzeit</strong>.</p>
+        <p>In den Parkhäusern ist die erste Stunde ohnehin kostenlos – mit dem Gutschein parkst du dort also in der Regel <strong>zwei Stunden gratis</strong>.</p>
+        <p class="pz-note">Pro Parkvorgang kann ein Gutschein eingelöst werden.</p>
+      </div>
+      <div class="pz-box">
+        <h3>Hier löst du ihn ein</h3>
+        <ul class="pz-places">
+          <li><span class="pz-p">P</span>Parkhaus Stadtmitte Nord / Kriegsdamm</li>
+          <li><span class="pz-p">P</span>Parkhaus Stadtmitte Süd</li>
+          <li><span class="pz-p">P</span>Parkplatz Nägelesgraben</li>
+          <li><span class="pz-p">P</span>Parkplatz Neues Spital</li>
+        </ul>
+        <p class="pz-note">An diesen vier Standorten gibt es die neue automatische Kennzeichenerfassung. Den QR-Code scannst du kurz vor der Ausfahrt am Parkautomaten.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="section section--soft">
+<!-- Teilnehmende Betriebe (alphabetisch) -->
+<section class="section" id="betriebe">
   <div class="shell">
     <div class="section__head heading--center">
-      <p class="kicker" style="text-align:center">Gut zu wissen</p>
+      <p class="kicker" style="text-align:center">Hier gibt's den Gutschein</p>
+      <h2 class="heading heading--center">Teilnehmende Betriebe</h2>
+    </div>
+    <ul class="pz-partners">
+      <li>Aromio Rottweil Concept Store</li>
+      <li>Auge &amp; Ohr</li>
+      <li>Bacchus Vinothek</li>
+      <li>Betten Hugger</li>
+      <li>Bunte Truhe</li>
+      <li>Casa Cappelli</li>
+      <li>die Küchenschelle</li>
+      <li>Elektro-Radio Wiest</li>
+      <li>Galerie für Schmuck</li>
+      <li>Gent Männermode</li>
+      <li>Gradmann 1864 Parfümerie</li>
+      <li>Inocent Kessler</li>
+      <li>Käse-Caduff</li>
+      <li>Konditorei-Café Schädle</li>
+      <li>Lifeboy Skateshop</li>
+      <li>Madison Modevertrieb</li>
+      <li>Mandarin Garden</li>
+      <li>Modehaus Hoffmeyer</li>
+      <li>MüRaWe Gastro</li>
+      <li>myEngele</li>
+      <li>Optik Strigl</li>
+      <li>Photodesign Graner</li>
+      <li>Russ</li>
+      <li>Schuhhaus Häsler</li>
+      <li>Schuhmachermeister Auch</li>
+      <li>Spitznagel – Das Lederhaus</li>
+      <li>Sport Frank</li>
+      <li>Stadtmetzgerei Pflugfelder</li>
+      <li>Stauss Uhren und Schmuck</li>
+      <li>SW Holding</li>
+      <li>VIOLAS' Rottweil</li>
+      <li>Young Fashion</li>
+    </ul>
+    <p class="pz-partners__hint">Du erkennst die teilnehmenden Betriebe auch am Aufkleber <strong>„Rottweil schenkt dir Zeit“</strong> im Schaufenster und am Aufsteller an der Theke.</p>
+  </div>
+</section>
+
+<!-- Zitat -->
+<section class="section section--soft">
+  <div class="shell">
+    <figure class="pz-quote">
+      <blockquote>„Zeit ist doch das Wertvollste, was wir haben. Und wo kann man sie besser verbringen als in den vielen tollen Betrieben der Rottweiler Innenstadt? Mit der Weihnachtsaktion können wir unseren Kundinnen und Kunden etwas zurückgeben.“</blockquote>
+      <figcaption>Tobias Rützel, Vorsitzender von ROTTWEIL aktiv</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="shell">
+    <div class="section__head heading--center">
+      <p class="kicker" style="text-align:center">Noch Fragen?</p>
       <h2 class="heading heading--center">Häufige Fragen</h2>
     </div>
     <div class="faq">
       <details open>
         <summary>Wie funktioniert die Aktion?</summary>
-        <p>Beim Einkaufen bei teilnehmenden Betrieben erhältst du einen QR-Code für 1 Stunde geschenkte Parkzeit. Diesen scannst du einfach am Parkautomaten und bekommst die Stunde gutgeschrieben.</p>
+        <p>Wer in einem teilnehmenden Betrieb für mindestens 10 € einkauft oder im Café bzw. Restaurant einkehrt, erhält einen Parkgutschein mit QR-Code. Diesen scannst du kurz vor der Ausfahrt am Parkautomaten – die Parkgebühr reduziert sich um 1 €, das entspricht in der Regel einer Stunde Parkzeit.</p>
       </details>
       <details>
-        <summary>Wo bekomme ich den QR-Code?</summary>
-        <p>Direkt bei den teilnehmenden Betrieben – nach deinem Einkauf.</p>
+        <summary>Wo bekomme ich den Gutschein?</summary>
+        <p>Direkt in den <a href="#betriebe">teilnehmenden Betrieben</a> – ab einem Einkaufs- oder Verzehrwert von 10 €.</p>
       </details>
       <details>
-        <summary>An welchen Parkautomaten kann ich den Code einlösen?</summary>
-        <p class="todo">Antwort folgt.</p>
+        <summary>Wo kann ich den Gutschein einlösen?</summary>
+        <p>In den Parkhäusern Stadtmitte Nord/Kriegsdamm und Stadtmitte Süd sowie auf den Parkplätzen Nägelesgraben und Neues Spital. Dort ist die neue automatische Kennzeichenerfassung installiert.</p>
       </details>
       <details>
-        <summary>Wie lange ist der QR-Code gültig?</summary>
-        <p class="todo">Antwort folgt.</p>
+        <summary>Wie viel spare ich?</summary>
+        <p>Der Gutschein reduziert die Parkgebühr um 1 € – in der Regel eine Stunde Parkzeit. In den Parkhäusern ist die erste Stunde ohnehin kostenlos, mit dem Gutschein parkst du dort also in der Regel zwei Stunden kostenfrei.</p>
       </details>
       <details>
-        <summary>Welche Betriebe nehmen teil?</summary>
-        <p class="todo">Liste der teilnehmenden Betriebe folgt.</p>
+        <summary>Bis wann gibt es Gutscheine und wie lange sind sie gültig?</summary>
+        <p>Die Gutscheine werden bis 31. Dezember 2026 ausgegeben – solange der Vorrat reicht. Einlösen kannst du sie bis zum 31. März 2027.</p>
       </details>
       <details>
-        <summary>Kann ich mehrere Stunden sammeln?</summary>
-        <p class="todo">Antwort folgt.</p>
+        <summary>Kann ich mehrere Gutscheine auf einmal einlösen?</summary>
+        <p>Nein, pro Parkvorgang kann ein Gutschein eingelöst werden. Jeder Gutschein ist nur einmal gültig.</p>
+      </details>
+      <details>
+        <summary>Wer steckt hinter der Aktion?</summary>
+        <p>„Rottweil schenkt dir Zeit“ ist eine gemeinsame Aktion des Gewerbe- und Handelsvereins ROTTWEIL aktiv und der Wirtschaftsförderung der Stadt Rottweil.</p>
       </details>
     </div>
   </div>
@@ -654,7 +842,7 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
 </footer>
 
 <script>
-/* Rottweil aktiv – Navigation, Jahr, Jobbörse-Filter */
+/* Rottweil aktiv – Navigation, Jahr, News-Kacheln, Aktions-Stempel */
 (function () {
   // Mobile-Navigation
   const toggle = document.querySelector('.nav-toggle');
@@ -679,11 +867,18 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
   // ab heute = bevorstehend (nächstes zuerst), sonst Rückblick (neuestes zuerst)
   const d = new Date();
   const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const byDate = function (a, b) { return a.dataset.bis < b.dataset.bis ? -1 : a.dataset.bis > b.dataset.bis ? 1 : 0; };
+  // Sortierschlüssel für Bevorstehendes: optional data-sort (z. B. "0" = immer zuerst), sonst data-bis
+  const key = function (c) { return c.dataset.sort || c.dataset.bis; };
+  const byDate = function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; };
+
+  // Elemente mit data-show-bis="JJJJ-MM-TT" nach diesem Tag entfernen (z. B. Aktions-Stempel)
+  document.querySelectorAll("[data-show-bis]").forEach(function (el) {
+    if (el.dataset.showBis < today) el.remove();
+  });
   function split(cards) {
     return {
       up: cards.filter(function (c) { return c.dataset.bis >= today; }).sort(byDate),
-      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return byDate(b, a); })
+      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return a.dataset.bis > b.dataset.bis ? -1 : a.dataset.bis < b.dataset.bis ? 1 : 0; })
     };
   }
 

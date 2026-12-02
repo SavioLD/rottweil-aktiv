@@ -529,6 +529,25 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
   .vos-prog-item{grid-template-columns:1fr;gap:4px;padding:14px 16px}
 }
 
+/* ---------- Aktion „Rottweil schenkt dir Zeit" (Dez. 2026 – März 2027) ---------- */
+/* Stempel oben links im Hero der Startseite (verschwindet per data-show-bis automatisch) */
+.rsdz-stamp{position:absolute;top:-40px;left:-44px;width:164px;z-index:5;display:block;
+  transform:rotate(-10deg);transition:transform .25s ease;filter:drop-shadow(0 12px 18px rgba(12,21,70,.35))}
+.rsdz-stamp:hover,.rsdz-stamp:focus-visible{transform:rotate(-4deg) scale(1.07)}
+.rsdz-stamp svg{display:block;width:100%;height:auto;overflow:visible}
+.rsdz-stamp__ring{transform-origin:100px 100px;animation:rsdz-spin 24s linear infinite}
+.rsdz-stamp__ring text{font-family:var(--font);font-weight:800;font-size:13.4px;letter-spacing:.06em;fill:#fff}
+@keyframes rsdz-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rsdz-stamp__ring{animation:none}}
+@media (max-width:960px){.rsdz-stamp{width:116px;top:-18px;left:12px}}
+
+/* Kachel: Illustration statt Foto */
+.ncard__media--rsdz{background:radial-gradient(circle at 50% 45%,#fff7d6 0,#ffe48a 55%,#f5b800 100%);height:190px;padding:12px}
+.ncard__media--rsdz img{object-fit:contain}
+.ncard__facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.ncard__facts li{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;line-height:1.35}
+.ncard__facts b{color:var(--gold)}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Rottweil aktiv – Gewerbe- und Handelsverein Rottweil e.V.","url":"https://rottweil-aktiv.de/","logo":"https://rottweil-aktiv.de/cropped-ghv_header-7-2-1.png","email":"info@rottweil-aktiv.de","address":{"@type":"PostalAddress","streetAddress":"Durschstraße 91","postalCode":"78628","addressLocality":"Rottweil","addressCountry":"DE"},"sameAs":["https://www.instagram.com/"]}
@@ -556,6 +575,15 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
 <!-- ===================== HERO ===================== -->
 <section class="hero">
   <div class="shell hero__grid">
+    <!-- Aktions-Stempel „Rottweil schenkt dir Zeit" – verschwindet automatisch nach data-show-bis -->
+    <a class="rsdz-stamp" href="parkzeit.html" data-show-bis="2026-12-31" aria-label="Rottweil schenkt dir Zeit – 1 Stunde Parkzeit geschenkt. Mehr erfahren">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="rsdz-ring" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#111d5e" stroke="#f5b800" stroke-width="4"/>
+        <g class="rsdz-stamp__ring"><text><textPath href="#rsdz-ring" textLength="490" lengthAdjust="spacing">ROTTWEIL SCHENKT DIR ZEIT ★ 1 STUNDE PARKEN GESCHENKT ★</textPath></text></g>
+        <image href="rottweil-schenkt-dir-zeit.svg" x="30" y="30" width="140" height="140"/>
+      </svg>
+    </a>
     <div class="hero__card">
       <h1 class="hero__title">Rottweil<br>Aktiv</h1>
       <p class="hero__lead">Willkommen in Rottweil! Entdecke die älteste Stadt Baden-Württembergs – lebendig, historisch und immer einen Besuch wert.</p>
@@ -582,6 +610,21 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
 
     <div class="cards" data-news="teaser">
       <!-- Nur bevorstehende Events. data-bis = letzter Tag (JJJJ-MM-TT); danach blendet js/script.js die Kachel automatisch aus. -->
+      <!-- Aktion „Rottweil schenkt dir Zeit": data-sort="0" = immer zuerst; Gutschein-Ausgabe bis 31.12.2026 -->
+      <article class="ncard" data-bis="2026-12-31" data-sort="0">
+        <div class="ncard__media ncard__media--rsdz"><a href="parkzeit.html"><img src="rottweil-schenkt-dir-zeit.svg" alt="Rottweil schenkt dir Zeit: Ein Rottweiler überreicht eine Sanduhr" loading="lazy" onerror="this.closest('.ncard__media').style.display='none'"></a></div>
+        <div class="ncard__body">
+          <p class="ncard__meta">Ab 2. Dezember 2026 &nbsp;•&nbsp; <b>Alle</b></p>
+          <h3 class="ncard__title">Rottweil schenkt dir Zeit: 1 Stunde Parken geschenkt</h3>
+          <p class="ncard__excerpt">Ab <strong>10 € Einkauf oder Verzehr</strong> bei teilnehmenden Betrieben der Innenstadt bekommst du einen Parkgutschein mit QR-Code – 1 € weniger Parkgebühr, in der Regel eine ganze Stunde.</p>
+          <ul class="ncard__facts">
+            <li>Gutscheine bis <b>31. Dezember 2026</b> – nur solange der Vorrat reicht</li>
+            <li>Einlösbar bis <b>31. März 2027</b> in 4 Parkhäusern/-plätzen</li>
+          </ul>
+          <a class="btn btn--gold ncard__btn" href="parkzeit.html">So geht's &amp; teilnehmende Betriebe</a>
+          <span class="ncard__rule"></span>
+        </div>
+      </article>
       <article class="ncard" data-bis="2026-12-13">
         <div class="ncard__media"><img src="weihnachtsmarkt-2026-flyer.jpg" alt="Flyer Rottweiler Weihnachtsmarkt, 3. bis 13. Dezember 2026" style="object-position:top" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
         <div class="ncard__body">
@@ -656,7 +699,7 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
 </footer>
 
 <script>
-/* Rottweil aktiv – Navigation, Jahr, Jobbörse-Filter */
+/* Rottweil aktiv – Navigation, Jahr, News-Kacheln, Aktions-Stempel */
 (function () {
   // Mobile-Navigation
   const toggle = document.querySelector('.nav-toggle');
@@ -681,11 +724,18 @@ a.vos-card:hover,a.vos-card:focus-visible{border-color:var(--blue);box-shadow:va
   // ab heute = bevorstehend (nächstes zuerst), sonst Rückblick (neuestes zuerst)
   const d = new Date();
   const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const byDate = function (a, b) { return a.dataset.bis < b.dataset.bis ? -1 : a.dataset.bis > b.dataset.bis ? 1 : 0; };
+  // Sortierschlüssel für Bevorstehendes: optional data-sort (z. B. "0" = immer zuerst), sonst data-bis
+  const key = function (c) { return c.dataset.sort || c.dataset.bis; };
+  const byDate = function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; };
+
+  // Elemente mit data-show-bis="JJJJ-MM-TT" nach diesem Tag entfernen (z. B. Aktions-Stempel)
+  document.querySelectorAll("[data-show-bis]").forEach(function (el) {
+    if (el.dataset.showBis < today) el.remove();
+  });
   function split(cards) {
     return {
       up: cards.filter(function (c) { return c.dataset.bis >= today; }).sort(byDate),
-      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return byDate(b, a); })
+      past: cards.filter(function (c) { return c.dataset.bis < today; }).sort(function (a, b) { return a.dataset.bis > b.dataset.bis ? -1 : a.dataset.bis < b.dataset.bis ? 1 : 0; })
     };
   }
 
