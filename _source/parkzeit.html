@@ -66,6 +66,18 @@
 .pz-partners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .pz-partners li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:12px 14px;
   background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-sm);font-weight:600;color:var(--navy);line-height:1.25;font-size:.95rem}
+.pz-partners li:has(a){padding:0}
+.pz-partners a{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;min-height:inherit;padding:12px 14px;border-radius:inherit;transition:.2s}
+.pz-partners a::after{content:"↗";color:var(--gold-deep);font-weight:700}
+.pz-partners a:hover,.pz-partners a:focus-visible{background:var(--bg-soft);color:var(--blue)}
+.pz-partners li:has(a):hover{border-color:var(--blue)}
+.ext-dialog{border:0;border-radius:var(--radius);padding:30px 28px 24px;max-width:440px;width:calc(100% - 40px);text-align:center;box-shadow:0 30px 80px -20px rgba(12,21,70,.55);color:var(--ink)}
+.ext-dialog::backdrop{background:rgba(12,21,70,.58)}
+.ext-dialog h3{font-size:1.25rem;margin-bottom:10px}
+.ext-dialog p{margin:0 0 8px;font-size:.95rem}
+.ext-dialog__url{font-weight:600;color:var(--blue);word-break:break-all}
+.ext-dialog__btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.ext-dialog__btns .btn{padding:11px 22px;font-size:.95rem}
 .pz-partners__hint{text-align:center;color:var(--muted);margin:24px auto 0;max-width:60ch}
 
 .pz-quote{max-width:760px;margin:0 auto;text-align:center}
@@ -81,6 +93,27 @@
 .faq details p{margin:0;padding:0 22px 20px;color:var(--ink)}
 .faq a{color:var(--blue);font-weight:600}
 #betriebe,#so-gehts{scroll-margin-top:100px}
+
+/* Leuchtreklame: Laufband mit allen Betrieben */
+.neon{background:#07091c;padding:34px 0 30px;overflow:hidden;position:relative;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold)}
+.neon::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(236,30,140,.18),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,170,255,.14),transparent 60%);pointer-events:none}
+.neon__head{position:relative;text-align:center;margin:0 0 22px;padding:0 20px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  font-size:clamp(1.3rem,3.4vw,2.1rem);color:#fff;text-shadow:0 0 6px #fff,0 0 16px var(--gold),0 0 34px var(--gold)}
+.neon__head b{color:#fff3c0;font-size:1.35em;animation:neon-flicker 5s infinite}
+.neon__row{position:relative;display:flex;width:max-content;white-space:nowrap;animation:neon-run var(--dur,70s) linear infinite}
+.neon__row + .neon__row{margin-top:14px}
+.neon__row--rev{animation-direction:reverse}
+.neon__row span{font-weight:700;font-size:clamp(1.05rem,2.3vw,1.5rem);padding:0 .55em;letter-spacing:.03em}
+.neon__row span:nth-child(3n+1){color:#ffe9a8;text-shadow:0 0 4px #fff,0 0 12px var(--gold),0 0 26px var(--gold)}
+.neon__row span:nth-child(3n+2){color:#ffd6ec;text-shadow:0 0 4px #fff,0 0 12px var(--pink),0 0 26px var(--pink)}
+.neon__row span:nth-child(3n){color:#d6f3ff;text-shadow:0 0 4px #fff,0 0 12px #19b6ff,0 0 26px #19b6ff}
+.neon__row i{font-style:normal;color:#fff;opacity:.55;text-shadow:0 0 8px #fff;font-size:.9em}
+.neon:hover .neon__row{animation-play-state:paused}
+.neon__foot{position:relative;text-align:center;margin:22px 0 0}
+.neon__foot a{color:var(--gold);font-weight:600;text-shadow:0 0 10px rgba(245,184,0,.6)}
+@keyframes neon-run{to{transform:translateX(-50%)}}
+@keyframes neon-flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.neon__row{animation:none;flex-wrap:wrap;width:auto;white-space:normal;justify-content:center}.neon__head b{animation:none}}
 
 @media (max-width:960px){
   .pz-hero__grid{grid-template-columns:1fr;gap:26px;text-align:center}
@@ -135,6 +168,14 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- Leuchtreklame: alle Betriebe im Laufband (wird per Skript aus der Liste #betriebe befüllt) -->
+<section class="neon" data-neon hidden aria-label="Teilnehmende Betriebe als Laufband">
+  <p class="neon__head"><b data-neon-count>32</b> Betriebe schenken dir Zeit</p>
+  <div class="neon__row" data-neon-row aria-hidden="true"></div>
+  <div class="neon__row neon__row--rev" data-neon-row aria-hidden="true"></div>
+  <p class="neon__foot"><a href="#betriebe">Alle Betriebe ansehen ↓</a></p>
 </section>
 
 <!-- So einfach geht's -->
@@ -207,40 +248,86 @@
       <h2 class="heading heading--center">Teilnehmende Betriebe</h2>
     </div>
     <ul class="pz-partners">
-      <li>Aromio Rottweil Concept Store</li>
+      <li><a href="https://aromio-rottweil.de/" target="_blank" rel="noopener" data-extern>Aromio Rottweil Concept Store</a></li>
       <li>Auge &amp; Ohr</li>
-      <li>Bacchus Vinothek</li>
-      <li>Betten Hugger</li>
-      <li>Bunte Truhe</li>
-      <li>Casa Cappelli</li>
-      <li>die Küchenschelle</li>
-      <li>Elektro-Radio Wiest</li>
+      <li><a href="https://www.bacchus-vinothek.de/" target="_blank" rel="noopener" data-extern>Bacchus Vinothek</a></li>
+      <li><a href="https://www.betten-hugger.de/" target="_blank" rel="noopener" data-extern>Betten Hugger</a></li>
+      <li><a href="https://www.buntetruhe.de/" target="_blank" rel="noopener" data-extern>Bunte Truhe</a></li>
+      <li><a href="http://casa-cappelli.de/" target="_blank" rel="noopener" data-extern>Casa Capelli</a></li>
+      <li><a href="https://elektro-wiest.de/" target="_blank" rel="noopener" data-extern>Elektro-Radio Wiest</a></li>
       <li>Galerie für Schmuck</li>
-      <li>Gent Männermode</li>
-      <li>Gradmann 1864 Parfümerie</li>
-      <li>Inocent Kessler</li>
-      <li>Käse-Caduff</li>
+      <li><a href="https://gent-man.de/" target="_blank" rel="noopener" data-extern>Gent Männermode</a></li>
+      <li><a href="https://www.gradmann1864.de/" target="_blank" rel="noopener" data-extern>Gradmann 1864 Parfümerie</a></li>
+      <li><a href="https://www.inocent.de/" target="_blank" rel="noopener" data-extern>Inocent Kessler</a></li>
+      <li><a href="https://www.kaese-caduff.de/" target="_blank" rel="noopener" data-extern>Käse-Caduff</a></li>
+      <li><a href="https://kirsner-sport.de/" target="_blank" rel="noopener" data-extern>Kirsner Sport</a></li>
       <li>Konditorei-Café Schädle</li>
-      <li>Lifeboy Skateshop</li>
-      <li>Madison Modevertrieb</li>
+      <li><a href="https://www.die-kuechenschelle.de/" target="_blank" rel="noopener" data-extern>die Küchenschelle</a></li>
+      <li><a href="https://www.lifeboy-skateshop.de/" target="_blank" rel="noopener" data-extern>Lifeboy Skateshop</a></li>
+      <li><a href="https://www.hosenshop-madison.de/" target="_blank" rel="noopener" data-extern>Madison Modevertrieb</a></li>
       <li>Mandarin Garden</li>
-      <li>Modehaus Hoffmeyer</li>
+      <li><a href="https://hoffmeyer-mode.de/" target="_blank" rel="noopener" data-extern>Modehaus Hoffmeyer</a></li>
       <li>MüRaWe Gastro</li>
-      <li>myEngele</li>
-      <li>Optik Strigl</li>
-      <li>Photodesign Graner</li>
-      <li>Russ</li>
+      <li><a href="https://www.myengele.de/" target="_blank" rel="noopener" data-extern>myEngele</a></li>
+      <li><a href="https://www.optik-strigl.de/" target="_blank" rel="noopener" data-extern>Optik Strigl</a></li>
+      <li><a href="https://www.ralfgraner.de/" target="_blank" rel="noopener" data-extern>Photodesign Graner</a></li>
+      <li><a href="https://rottweiler-shop.de/" target="_blank" rel="noopener" data-extern>Rottweiler Shop</a></li>
       <li>Schuhhaus Häsler</li>
-      <li>Schuhmachermeister Auch</li>
-      <li>Spitznagel – Das Lederhaus</li>
-      <li>Sport Frank</li>
+      <li><a href="https://ihr-schuhmacher.de/" target="_blank" rel="noopener" data-extern>Schuhmachermeister Auch</a></li>
+      <li><a href="https://www.spitznagel-das-lederhaus.de/" target="_blank" rel="noopener" data-extern>Spitznagel – Das Lederhaus</a></li>
       <li>Stadtmetzgerei Pflugfelder</li>
-      <li>Stauss Uhren und Schmuck</li>
-      <li>SW Holding</li>
+      <li><a href="https://juwelier-stauss.de/" target="_blank" rel="noopener" data-extern>Stauss Uhren und Schmuck</a></li>
       <li>VIOLAS' Rottweil</li>
+      <li><a href="https://weinstube-russ.de/" target="_blank" rel="noopener" data-extern>Weinstube Russ</a></li>
       <li>Young Fashion</li>
     </ul>
-    <p class="pz-partners__hint">Du erkennst die teilnehmenden Betriebe am gelben Schaufensteraufkleber <strong>„Hier schenken wir dir Zeit“</strong>.</p>
+    <p class="pz-partners__hint">Du erkennst die teilnehmenden Betriebe am gelben Schaufensteraufkleber <strong>„Hier schenken wir dir Zeit“</strong>. Mit ↗ markierte Betriebe führen zu deren eigener Webseite.</p>
+
+    <!-- Hinweis beim Klick auf externe Links (data-extern) -->
+    <dialog class="ext-dialog" id="ext-dialog" aria-labelledby="ext-title">
+      <h3 id="ext-title">Hinweis: externer Link</h3>
+      <p>Sie verlassen rottweil-aktiv.de. Für den Inhalt der folgenden Webseite ist ausschließlich deren Betreiber verantwortlich.</p>
+      <p class="ext-dialog__url" data-ext-url></p>
+      <div class="ext-dialog__btns">
+        <button type="button" class="btn btn--outline" data-ext-cancel>Abbrechen</button>
+        <a class="btn btn--gold" data-ext-go href="#" target="_blank" rel="noopener">Weiter zur Webseite</a>
+      </div>
+    </dialog>
+    <script>
+    // Leuchtreklame aus der Betriebsliste aufbauen (zwei Reihen, gegenläufig, Inhalt verdoppelt für Endlosschleife)
+    (function () {
+      var box = document.querySelector("[data-neon]");
+      var names = Array.prototype.map.call(document.querySelectorAll(".pz-partners li"), function (li) { return li.textContent.trim(); });
+      if (!box || !names.length) return;
+      box.querySelector("[data-neon-count]").textContent = names.length;
+      var half = Math.ceil(names.length / 2);
+      var rows = [names.slice(0, half), names.slice(half)];
+      box.querySelectorAll("[data-neon-row]").forEach(function (row, i) {
+        var html = rows[i].map(function (n) { return "<span>" + n.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span><i>★</i>"; }).join("");
+        row.innerHTML = html + html;
+        row.style.setProperty("--dur", (rows[i].length * 4.2) + "s");
+      });
+      box.hidden = false;
+    })();
+    </script>
+    <script>
+    (function () {
+      var dlg = document.getElementById("ext-dialog");
+      if (!dlg || typeof dlg.showModal !== "function") return;   // alte Browser: Link öffnet direkt
+      var go = dlg.querySelector("[data-ext-go]"), url = dlg.querySelector("[data-ext-url]");
+      document.querySelectorAll("a[data-extern]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          go.href = a.href;
+          url.textContent = a.hostname.replace(/^www./, "");
+          dlg.showModal();
+        });
+      });
+      go.addEventListener("click", function () { dlg.close(); });
+      dlg.querySelector("[data-ext-cancel]").addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // Klick auf Hintergrund
+    })();
+    </script>
   </div>
 </section>
 
