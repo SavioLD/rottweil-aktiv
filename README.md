@@ -127,7 +127,8 @@ Console einreichen).
 1. **Datenschutzerklärung ist ein Platzhalter** – muss durch eine vollständige,
    rechtssichere Fassung ersetzt werden (`_source/datenschutz.html`).
 2. **Satzung** ist ein Platzhalter – gültige Satzung einfügen oder als PDF verlinken.
-3. **`GHV_Beitrittsformular.pdf`** ist auf „Über uns“ verlinkt, liegt aber nicht im Repo → hochladen.
+3. **`GHV_Beitrittsformular.pdf`** ist die alte Fassung von 2018 (Beiträge ab 2018, BLZ/Konto statt IBAN/SEPA,
+   alte E-Mail info@ghv-rottweil.de) → durch aktuelle Fassung ersetzen (gleicher Dateiname).
 4. **Instagram-Links** zeigen überall nur auf `https://www.instagram.com/` → echtes Profil eintragen
    (in allen Seiten unter `_source/` per Suchen & Ersetzen, dann bauen).
 5. **Google Fonts** (Poppins) werden extern von Google geladen – aus Datenschutzgründen

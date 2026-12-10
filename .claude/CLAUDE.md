@@ -50,7 +50,7 @@ Kachel-Muster (Aktuelles/Startseite):
    Lokal ansehen: `node _source/tools/serve.js` → http://localhost:8000 (Python ist auf Rauls Rechner nicht installiert).
    Screenshots zur Selbstkontrolle: Edge headless (`msedge --headless=new --screenshot=… --window-size=1300,2000 URL`);
    für Handy-Ansicht die Seite in ein 390 px breites iframe laden (schmale Fenster rendert headless falsch).
-4. Defekte lokale Links prüfen (bekannt fehlend: `rottweilcard.png`, `GHV_Beitrittsformular.pdf`):
+4. Defekte lokale Links prüfen (bekannt fehlend: `rottweilcard.png`):
    ```bash
    for f in *.html; do grep -oE '(href|src)="[^"#:]+"' "$f" | sed -E 's/^(href|src)="//;s/"$//;s/\?.*//' | sort -u | while read r; do [ -e "$r" ] || echo "$f: $r"; done; done | grep -v "esc("
    ```
@@ -77,5 +77,5 @@ Abweichung = jemand hat Root-HTML direkt (z. B. per GitHub-Upload) geändert →
 
 ## Offene Punkte
 
-Siehe `README.md` → „Offene Punkte“ (Datenschutz- und Satzungs-Platzhalter, fehlendes Beitrittsformular-PDF,
+Siehe `README.md` → „Offene Punkte“ (Datenschutz- und Satzungs-Platzhalter, veraltetes Beitrittsformular-PDF von 2018,
 Instagram-Profil, Google Fonts lokal, Parkzeit-FAQ, RottweilCard-Bild, ungenutzte Altdateien im Root).
